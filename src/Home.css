@@ -1,0 +1,675 @@
+/* General Styles */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color:#f4f796;
+    color: #333;
+  }
+  
+  /* Home Component Layout */
+  .home {
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+  }
+  
+  /* Sidebar Styles */
+  .sidebar {
+    width: 250px;
+    background-color:#041142; /* Deep purple for sidebar */
+    color: white;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .menu {
+    list-style: none;
+    padding: 0;
+  }
+  
+  .menu-link {
+    display: block;
+    color: white;
+    text-decoration: none;
+    margin-bottom: 15px;
+    font-weight: bold;
+    padding: 10px;
+    border-radius: 6px;
+    transition: background-color 0.3s;
+  }
+  
+  .menu-link:hover {
+    background-color:#4058a8; /* Lighter purple for hover */
+  }
+  
+  .logout-button {
+    margin-top: auto;
+    background-color:#FFC300 ; /* Blue button */
+    color: white;
+    border: none;
+    padding: 12px;
+    cursor: pointer;
+    width: 100%;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 16px;
+  }
+  
+  .logout-button:hover {
+    background-color: #eae9ab; /* Darker blue */
+  }
+  
+  /* Content Styles */
+  .content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background-color: #f4f7fb;
+  }
+  
+  /* Header Styles */
+  .header {
+    padding: 20px;
+    background-color:#041142;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 4px solid #d7d6e2; /* Accent border */
+  }
+  
+  .faculty-info {
+    display: flex;
+    align-items: center;
+  }
+  
+  .faculty-image {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    margin-right: 10px;
+    border: 2px solid white;
+  }
+  
+  /* Main Content Styles */
+  .main {
+    flex: 1;
+    padding: 30px; /* Increased padding for spacing */
+  }
+  
+  /* Footer Styles */
+  .footer {
+    background-color:#041142;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    font-size: 14px;
+    border-top: 4px solid #e4e5eb; /* Accent border */
+  }
+  
+  /* Attendance Page Styles */
+  .attendance {
+    padding: 30px;
+    max-width: 800px; /* Increased width */
+    margin: 0 auto;
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15); /* Stronger shadow */
+  }
+  
+  .attendance h2 {
+    margin-bottom: 25px;
+    color: #4a47a3;
+    text-align: center;
+    font-size: 28px;
+    font-weight: bold;
+  }
+  
+  .attendance-form label {
+    display: block;
+    margin: 15px 0 8px; /* Better spacing */
+    font-weight: bold;
+    font-size: 16px;
+    color: #4a47a3;
+  }
+  
+  .attendance-form input,
+  .attendance-form select {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #d0d3ea;
+    border-radius: 6px;
+    font-size: 15px;
+    background-color: #f8f9fe; /* Light blue */
+    transition: border-color 0.3s;
+  }
+  
+  .attendance-form input:focus,
+  .attendance-form select:focus {
+    border-color: #6c63ff; /* Focused purple border */
+    outline: none;
+  }
+  
+  .attendance-form button {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    background-color: #5568c3;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+  }
+  
+  .attendance-form button:hover {
+    background-color: #4058a8;
+  }
+  
+  .hourly-attendance {
+    margin-top: 30px;
+  }
+  
+  .hours-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px; /* Better spacing between boxes */
+    justify-content: space-between;
+  }
+  
+  .hour-box {
+    background-color: #f8f9fe; /* Light blue */
+    border: 1px solid #d0d3ea;
+    border-radius: 6px;
+    padding: 15px;
+    text-align: center;
+    flex: 1;
+    min-width: 120px; /* Slightly larger box */
+  }
+  
+  .hour-box h4 {
+    margin-bottom: 10px;
+    font-size: 16px;
+    color: #4a47a3;
+    font-weight: bold;
+  }
+  
+  .hour-box select {
+    width: 100%;
+    padding: 10px;
+    font-size: 14px;
+    border: 1px solid #d0d3ea;
+    border-radius: 6px;
+    background-color: #ffffff;
+  }
+  .calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+    margin: 20px 0;
+  }
+  
+  .calendar-day {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    text-align: center;
+    position: relative;
+    cursor: pointer;
+  }
+  
+  .calendar-day.empty {
+    background-color: #f8f8f8;
+    pointer-events: none;
+  }
+  
+  .calendar-day.has-event {
+    background-color: #cfe2ff;
+  }
+  
+  .calendar-day .event-indicator {
+    width: 8px;
+    height: 8px;
+    background-color: #007bff;
+    border-radius: 50%;
+    position: absolute;
+    bottom: 5px;
+    right: 5px;
+  }
+  
+  .calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  
+  .event-details textarea {
+    width: 100%;
+    height: 80px;
+    margin-top: 10px;
+  }
+  
+  .event-details button {
+    margin-top: 10px;
+    padding: 5px 10px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  .apply-leave-form {
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 600px;
+    margin-bottom: 20px;
+  }
+  
+  .apply-leave-form .form-group {
+    margin-bottom: 15px;
+  }
+  
+  .apply-leave-form label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+  }
+  
+  .apply-leave-form input,
+  .apply-leave-form textarea,
+  .apply-leave-form button {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    margin-bottom: 10px;
+  }
+  
+  .submit-button {
+    background-color: #2980b9;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+  }
+  
+  .submit-button:hover {
+    background-color: #1d6fa5;
+  }
+  
+  .leave-summary {
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+  }
+  
+  .leave-summary table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+  }
+  
+  .leave-summary th,
+  .leave-summary td {
+    padding: 10px;
+    text-align: left;
+    border-bottom: 1px solid #ccc;
+  }
+  
+  .delete-button {
+    background-color: #e74c3c;
+    color: #fff;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  
+  .delete-button:hover {
+    background-color: #c0392b;
+  }
+    /* Dashboard Widgets */
+.dashboard-widgets {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 30px;
+  }
+  
+  .widget {
+    background-color: #ffffff;
+    border: 1px solid #d0d3ea;
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+    flex: 1;
+  }
+  
+  .widget h2 {
+    margin-bottom: 10px;
+    color: #4a47a3;
+    font-size: 18px;
+    font-weight: bold;
+  }
+  
+  .widget p {
+    font-size: 20px;
+    font-weight: bold;
+    color: #333;
+  }
+  
+  /* Chart Containers */
+  .visualization {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  
+  .chart-container {
+    background-color: #ffffff;
+    border: 1px solid #d0d3ea;
+    border-radius: 8px;
+    padding: 20px;
+    flex: 1;
+    min-width: 300px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+  }
+  
+  .chart-container h3 {
+    margin-bottom: 20px;
+    font-size: 18px;
+    font-weight: bold;
+    color: #4a47a3;
+  }
+/* Container for the login page */
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh; /* Full viewport height */
+  background: linear-gradient(135deg, #e0e7ff, #f8f9fc); /* Subtle gradient background */
+  font-family: 'Arial', sans-serif; /* Clean font style */
+  margin: 0; /* Ensure no unwanted margins */
+  padding: 0; /* Ensure no unwanted paddings */
+}
+
+/* Login box styling */
+.login-box {
+  background: #ffffff; /* White background for the login box */
+  padding: 40px; /* Comfortable padding */
+  border-radius: 12px; /* Rounded corners for a modern look */
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15); /* Elevated shadow for a polished effect */
+  width: 90%; /* Responsive width */
+  max-width: 400px; /* Maximum width */
+  text-align: center; /* Center the content */
+  border: 1px solid #e0e0e0; /* Subtle border */
+}
+
+/* Header inside the login box */
+.login-box h2 {
+  margin-bottom: 25px; /* Spacing below the heading */
+  font-size: 26px; /* Slightly larger font size */
+  color: #2c3e50; /* Deep gray color for better readability */
+  font-weight: bold; /* Bold text for emphasis */
+}
+
+/* Form Group Styling */
+.form-group {
+  margin-bottom: 25px; /* Extra spacing between form fields */
+  text-align: left; /* Align text to the left */
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 10px; /* Larger spacing for readability */
+  font-size: 15px; /* Slightly larger font */
+  font-weight: 500;
+  color: #495057; /* Neutral gray color for labels */
+}
+
+.form-group input {
+  width: 100%;
+  padding: 12px; /* More comfortable padding */
+  border: 1px solid #ced4da; /* Softer border color */
+  border-radius: 6px; /* Slightly rounded for a modern feel */
+  font-size: 15px; /* Better readability */
+  outline: none;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-group input:focus {
+  border-color: #4a90e2; /* Brighter focus color */
+  box-shadow: 0 0 5px rgba(74, 144, 226, 0.5); /* Subtle glow effect */
+}
+
+/* CAPTCHA Box Styling */
+.captcha-box {
+  margin: 10px 0;
+  padding: 10px;
+  background-color: #f7f7f7;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 16px;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* Error Message Styling */
+.error-message {
+  color: #f44336; /* Red color for error indication */
+  font-size: 14px;
+  margin-top: 10px;
+  text-align: left; /* Align with form elements */
+}
+
+/* Button Styling */
+.login-button {
+  width: 100%;
+  padding: 12px; /* Comfortable padding */
+  font-size: 16px; /* Readable font size */
+  font-weight: bold; /* Bold text for emphasis */
+  color: #ffffff; /* White text */
+  background-color: #4a90e2; /* Blue background */
+  border: none;
+  border-radius: 6px; /* Rounded corners */
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.login-button:hover {
+  background-color: #357ab8; /* Darker blue on hover */
+  transform: scale(1.02); /* Slight scale effect */
+}
+
+.login-button:active {
+  background-color: #2a5a89; /* Even darker blue on click */
+}
+
+.login-button:focus {
+  outline: none; /* Remove default outline */
+  box-shadow: 0 0 5px rgba(74, 144, 226, 0.5); /* Subtle focus glow */
+}
+
+/* Reset padding and margin for all elements */
+
+
+/* Responsive design: Mobile-friendly adjustments */
+@media (max-width: 768px) {
+  .login-box {
+    padding: 30px; /* Slightly reduce padding on smaller screens */
+  }
+
+  .login-box h2 {
+    font-size: 22px; /* Adjust font size for smaller screens */
+  }
+}
+.spinner {
+  border: 2px solid #f3f3f3; /* Light gray background */
+  border-top: 2px solid #3498db; /* Blue color */
+  border-radius: 50%;
+  width: 15px;
+  height: 15px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+/* Meeting Page Styles */
+.meeting-container {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+}
+
+.meeting-content {
+  flex-grow: 1;
+  padding: 20px;
+  background-color: #eef2f3;
+}
+
+.meeting-header {
+  background-color: #2c3e50;
+  color: white;
+  padding: 15px;
+  text-align: center;
+  font-size: 1.5em;
+}
+
+.meeting-form {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  max-width: 500px;
+  margin: 20px auto;
+}
+
+.meeting-form label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+  color: #2c3e50;
+}
+
+.meeting-form input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 1px solid #a0b4c0;
+  border-radius: 5px;
+}
+
+.meeting-form button {
+  width: 100%;
+  padding: 10px;
+  background-color: #3498db;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1em;
+}
+
+.meeting-form button:hover {
+  background-color: #217dbb;
+}
+
+.meeting-list {
+  margin-top: 20px;
+}
+
+.meeting-list table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.meeting-list th, .meeting-list td {
+  padding: 10px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+.meeting-list th {
+  background-color: #3b556f;
+  color: white;
+}
+
+.meeting-list td a {
+  color: #3498db;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.meeting-list td a:hover {
+  text-decoration: underline;
+}
+
+.delete-button {
+  background-color: #e74c3c;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.delete-button:hover {
+  background-color: #c0392b;
+}
+/* Sent Messages Table */
+.sent-messages {
+  margin-top: 30px;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.sent-messages h2 {
+  text-align: center;
+  margin-bottom: 15px;
+  color: #2c3e50;
+}
+
+.sent-messages table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.sent-messages th,
+.sent-messages td {
+  padding: 10px;
+  border: 1px solid #bdc3c7;
+  text-align: left;
+}
+
+.sent-messages th {
+  background-color: #2980b9;
+  color: white;
+}
+
+.sent-messages tr:nth-child(even) {
+  background-color: #ecf0f1;
+}
+
+.sent-messages tr:hover {
+  background-color: #d5dbdb;
+}
+
